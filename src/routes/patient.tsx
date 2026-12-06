@@ -37,28 +37,28 @@ function PatientPage() {
 
   const nav = (
     <div className="flex flex-wrap gap-3">
-      <Link to="/rescuer" className="flex items-center gap-2 rounded-full border border-navy-foreground/25 px-5 py-2.5 text-sm font-medium hover:bg-navy-foreground/10"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
+      <Link to="/rescuer" className="flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-emergency/50 hover:bg-muted"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
       <Link to="/scan" className="flex items-center gap-2 rounded-full bg-emergency px-5 py-2.5 text-sm font-medium text-emergency-foreground hover:opacity-90"><RotateCcw className="h-4 w-4" /> Rescan</Link>
     </div>
   );
 
-  if (p === undefined) return <section className="min-h-screen bg-hero" />;
+  if (p === undefined) return <section className="min-h-screen bg-hero bg-emergency-grid" />;
   if (p === null) return (
-    <section className="min-h-screen bg-hero px-4 py-16 text-center text-navy-foreground">
+    <section className="min-h-screen bg-hero bg-emergency-grid px-4 py-16 text-center text-foreground">
       <h1 className="text-2xl font-bold">No patient scanned yet</h1>
-      <p className="mt-2 text-navy-foreground/70">Scan a Life Link Medical QR to see patient information.</p>
+      <p className="mt-2 text-muted-foreground">Scan a Life Link Medical QR to see patient information.</p>
       <div className="mt-6 flex justify-center">{nav}</div>
     </section>
   );
 
   return (
-    <section className="min-h-screen bg-hero px-4 py-8">
+    <section className="min-h-screen bg-hero bg-emergency-grid px-4 py-8 text-foreground">
       <div className="mx-auto max-w-3xl animate-fade-up">
-        <div className="text-navy-foreground">{nav}</div>
-        <div className="mt-6 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-card">
+        <div>{nav}</div>
+        <div className="mt-6 overflow-hidden rounded-3xl border border-emergency/35 bg-card text-card-foreground shadow-card">
           <div className="flex items-center justify-between gap-4 bg-emergency px-6 py-4 text-emergency-foreground">
             <p className="font-display text-sm font-bold tracking-widest">EMERGENCY MEDICAL CARD</p>
-            <p className="text-xs opacity-80">ID {p.id}</p>
+            <p className="font-mono text-xs opacity-90">ID {p.id}</p>
           </div>
 
           <div className="grid gap-6 p-6 sm:grid-cols-[1fr_auto] sm:items-center">
@@ -67,9 +67,9 @@ function PatientPage() {
               <h1 className="mt-1 flex items-center gap-2 text-3xl font-bold"><User className="h-7 w-7 text-primary" /> {p.name}</h1>
               <p className="mt-1 text-lg text-muted-foreground">{p.age} years{p.gender ? ` · ${p.gender}` : ""}</p>
             </div>
-            <div className="rounded-2xl bg-navy px-8 py-4 text-center text-navy-foreground">
+            <div className="rounded-2xl bg-navy px-8 py-4 text-center text-navy-foreground ring-2 ring-emergency/35">
               <Droplet className="mx-auto h-5 w-5 text-emergency" />
-              <p className="text-xs uppercase tracking-wider opacity-70">Blood group</p>
+              <p className="text-xs uppercase tracking-wider opacity-75">Blood group</p>
               <p className="font-display text-5xl font-bold">{p.bloodGroup}</p>
             </div>
           </div>
@@ -100,7 +100,7 @@ function PatientPage() {
           </div>
           <HandoffSummary patient={p} />
         </div>
-        <p className="mt-4 text-center text-xs text-navy-foreground/60">Educational prototype · demo records stored on this device only.</p>
+        <p className="mt-4 text-center text-xs text-muted-foreground">Educational prototype · demo records stored on this device only.</p>
       </div>
     </section>
   );

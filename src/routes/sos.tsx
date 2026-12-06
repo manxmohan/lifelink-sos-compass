@@ -29,7 +29,13 @@ function SosPage() {
     <>
       <PageHeader icon={<ShieldAlert className="h-3.5 w-3.5" />} eyebrow="Emergency SOS" title="One tap. Help on the way." text="Press the button below to see how an emergency alert would work. This is a safe demo." />
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2">
-        <div className="flex justify-center rounded-3xl bg-card py-16 shadow-card"><SosButton /></div>
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-emergency/35 bg-card py-16 shadow-card">
+          <div className="absolute inset-x-0 top-0 h-1.5 hazard-stripe" aria-hidden="true" />
+          <SosButton />
+          <p className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            3-Second Safety Cancel Window
+          </p>
+        </div>
         <ol className="space-y-4">
           {steps.map(([t, d], i) => (
             <li key={t} className="flex gap-4 rounded-2xl border border-border bg-card p-5">

@@ -84,22 +84,22 @@ function ScanPage() {
   const rescan = () => { setError(""); setStage("starting"); setAttempt((a) => a + 1); };
 
   return (
-    <section className="min-h-screen bg-hero px-4 py-8 text-navy-foreground">
+    <section className="min-h-screen bg-hero bg-emergency-grid px-4 py-8 text-foreground">
       <div className="mx-auto max-w-lg">
-        <Link to="/rescuer" className="inline-flex items-center gap-2 text-sm text-navy-foreground/70 hover:text-navy-foreground"><ArrowLeft className="h-4 w-4" /> Rescuer dashboard</Link>
+        <Link to="/rescuer" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Rescuer dashboard</Link>
         <h1 className="mt-4 text-center text-3xl font-bold">Scan Medical QR</h1>
-        <p className="mt-2 text-center text-navy-foreground/70">Position the Medical QR Code inside the frame.</p>
+        <p className="mt-2 text-center text-muted-foreground">Position the Medical QR Code inside the frame.</p>
 
-        <div className="relative mx-auto mt-6 aspect-square w-full overflow-hidden rounded-3xl bg-navy">
+        <div className="relative mx-auto mt-6 aspect-square w-full overflow-hidden rounded-3xl border-2 border-emergency/40 bg-navy text-navy-foreground shadow-card">
           <div id="ll-camera" className="h-full w-full [&_video]:h-full [&_video]:w-full [&_video]:object-cover" />
           {/* Red scanning frame */}
           <div className="pointer-events-none absolute inset-[12%] rounded-3xl border-4 border-emergency/90">
             <div className="absolute inset-x-3 h-0.5 animate-scan-line rounded-full bg-emergency shadow-[0_0_12px_var(--emergency)]" />
           </div>
           {stage !== "scanning" && (
-            <div className="absolute inset-0 grid place-items-center bg-navy/85 p-6 text-center">
+            <div className="absolute inset-0 grid place-items-center bg-navy/85 p-6 text-center text-navy-foreground">
               {stage === "starting" && <p className="flex items-center gap-2"><Loader2 className="h-5 w-5 animate-spin" /> Starting camera…</p>}
-              {stage === "no-camera" && <div><CameraOff className="mx-auto h-10 w-10 text-emergency" /><p className="mt-3 font-medium">Camera unavailable</p><p className="mt-1 text-sm text-navy-foreground/70">Allow camera access, or upload a photo of the QR code below.</p></div>}
+              {stage === "no-camera" && <div><CameraOff className="mx-auto h-10 w-10 text-emergency" /><p className="mt-3 font-medium">Camera unavailable</p><p className="mt-1 text-sm text-navy-foreground/75">Allow camera access, or upload a photo of the QR code below.</p></div>}
               {stage === "loading" && <div><Loader2 className="mx-auto h-12 w-12 animate-spin text-emergency" /><p className="mt-3 font-medium">Retrieving patient information…</p></div>}
               {stage === "error" && <div><XCircle className="mx-auto h-12 w-12 text-emergency" /><p className="mt-3 font-medium">{error}</p></div>}
             </div>
@@ -108,7 +108,7 @@ function ScanPage() {
         <div id="ll-file" className="hidden" />
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-navy-foreground/25 py-3 font-medium transition hover:bg-navy-foreground/10">
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-card py-3 font-medium text-foreground transition hover:border-emergency/50 hover:bg-muted">
             <ImageUp className="h-4 w-4" /> Upload QR image
             <input type="file" accept="image/*" className="hidden" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
           </label>

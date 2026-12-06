@@ -117,18 +117,19 @@ function MedicalPage() {
           <EditForm profile={p} onCancel={() => setEditing(false)} onSave={(next) => { save(next); setEditing(false); setSaved(true); }} />
         ) : (
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-3xl bg-navy p-8 text-navy-foreground shadow-card">
-              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-navy-foreground/10"><User className="h-8 w-8" /></span>
+            <div className="relative overflow-hidden rounded-3xl border border-emergency/35 bg-card p-8 text-card-foreground shadow-card">
+              <div className="absolute inset-x-0 top-0 h-1.5 hazard-stripe" aria-hidden="true" />
+              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent text-accent-foreground"><User className="h-8 w-8" /></span>
               <h2 className="mt-5 text-2xl font-bold">{p.name}</h2>
-              <p className="text-navy-foreground/70">{p.age} yrs · {p.gender}</p>
-              <div className="mt-8 rounded-2xl bg-emergency p-6 text-center text-emergency-foreground">
+              <p className="text-muted-foreground">{p.age} yrs · {p.gender}</p>
+              <div className="mt-8 rounded-2xl bg-emergency p-6 text-center text-emergency-foreground shadow-sm">
                 <Droplet className="mx-auto h-6 w-6" />
-                <p className="mt-1 text-xs uppercase tracking-wider opacity-80">Blood group</p>
+                <p className="mt-1 text-xs uppercase tracking-wider opacity-85">Blood group</p>
                 <p className="font-display text-5xl font-bold">{p.bloodGroup}</p>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-3 text-center text-sm">
-                <div className="rounded-xl bg-navy-foreground/10 p-3"><p className="font-semibold">{p.heightCm} cm</p><p className="text-navy-foreground/60">Height</p></div>
-                <div className="rounded-xl bg-navy-foreground/10 p-3"><p className="font-semibold">{p.weightKg} kg</p><p className="text-navy-foreground/60">Weight</p></div>
+                <div className="rounded-xl border border-border bg-muted/60 p-3"><p className="font-semibold">{p.heightCm} cm</p><p className="text-muted-foreground">Height</p></div>
+                <div className="rounded-xl border border-border bg-muted/60 p-3"><p className="font-semibold">{p.weightKg} kg</p><p className="text-muted-foreground">Weight</p></div>
               </div>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
